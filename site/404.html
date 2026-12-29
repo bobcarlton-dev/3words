@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · 3Words 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f4ed">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/SourceSerif4-Semibold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/Inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/Inter-SemiBold.woff2) format("woff2")}
+:root{--paper:#f5f4ed;--card:#fffffd;--ink:#1f1e1d;--body:#3d3a35;--muted:#625e57;--line:#ded9cf;--clay:#b05030;--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 22px}
+main{max-width:480px;width:100%}
+.mark{font:600 20px var(--serif);margin:0 0 44px}.mark b{color:var(--clay);font-weight:600}
+.kicker{font:500 14px var(--sans);color:var(--muted);margin:0 0 10px;letter-spacing:.02em}
+h1{font:600 58px/1.06 var(--serif);margin:0 0 20px;letter-spacing:-.015em}
+h1 span{display:block}
+h1 i{color:var(--clay);font-style:normal}
+.quip{color:var(--body);margin:0 0 10px;font-size:18px;min-height:54px}
+.help{color:var(--muted);margin:0 0 30px;font-size:15px}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:12px;background:var(--clay);color:#fff;font:500 17px var(--sans);text-decoration:none;white-space:nowrap}
+a.btn .n{font-weight:600}
+button.again{background:none;border:0;padding:10px 4px;font:500 15px var(--sans);color:var(--body);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer}
+button.again:hover{color:var(--clay)}
+a.btn:focus-visible,button.again:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:420px){h1{font-size:48px}.mark{margin-bottom:34px}}
+@media (prefers-reduced-motion:no-preference){h1.pop span{animation:in .35s ease both}h1.pop span:nth-child(2){animation-delay:.08s}h1.pop span:nth-child(3){animation-delay:.16s}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="mark"><b>3</b>Words</p>
+<p class="kicker">This page isn't here. Its 3 words for today:</p>
+<h1 id="trio" aria-live="polite"><span>Lost<i>.</i></span><span>Wandering<i>.</i></span><span>Found?</span></h1>
+<p class="quip" id="quip">This page went looking for its 3 words and never came back.</p>
+<p class="help">If a friend sent you this link, it may have been cut short. Ask them to send it again.</p>
+<div class="acts">
+<a class="btn" href="/"><span>Find your <span class="n">3</span></span><span aria-hidden="true">→</span></a>
+<button class="again" id="again" type="button" hidden>Give me 3 more</button>
+</div>
+</main>
+<script>
+(function () {
+  var trios = [
+    [["Lost", "Wandering", "Found?"], "This page went looking for its 3 words and never came back."],
+    [["Page", "Not", "Found"], "Technically, that's 3 words. We'll count it."],
+    [["Oops", "Wrong", "Turn"], "Happens to the best of us. The good stuff is this way."],
+    [["Nope", "Nothing", "Here"], "Just an empty page, thinking about its choices."],
+    [["Gone", "Fishing", "Sorry"], "It left a note. This is the note."],
+    [["Typo", "Gremlins", "Both?"], "We can't prove anything. We have our suspicions."],
+    [["Hello", "Anyone", "Home?"], "The lights are on, but this page moved out."],
+    [["Missing", "Mysterious", "Fine"], "Don't worry about it. It's on a little break."],
+    [["Snacks", "Naps", "Later"], "This page picked its 2027 early. You can still pick yours."]
+  ];
+  var h = document.getElementById("trio"), q = document.getElementById("quip"), b = document.getElementById("again");
+  var last = -1;
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function show() {
+    var i; do { i = Math.floor(Math.random() * trios.length); } while (i === last && trios.length > 1);
+    last = i;
+    var t = trios[i];
+    h.innerHTML = t[0].map(function (w) { return "<span>" + esc(w) + (/[?]$/.test(w) ? "" : "<i>.</i>") + "</span>"; }).join("");
+    h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
+    q.textContent = t[1];
+  }
+  show();
+  b.hidden = false;
+  b.addEventListener("click", show);
+})();
+</script>
+</body>
+</html>
