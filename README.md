@@ -4,7 +4,7 @@
 
 Try it at https://3words.fun
 
-Inspired by a friend's yearly three-word ritual.
+Inspired by a beloved friend's annual three-word ritual.
 
 ## What's here
 
@@ -52,8 +52,12 @@ The address `3words.fun` is written into the code, so change it to your own befo
 
 Changes here do not go live by themselves. The site is published by uploading the `site` folder to Cloudflare.
 
+## License
+
+You can use, change and share this code under the [MIT License](LICENSE). Keep the copyright notice with it.
+
 ## Credits
 
 Made by [Bob Carlton](https://www.bobcarlton.me/).
 
-The fonts are Inter and Source Serif 4. Both are free to use under the SIL Open Font License.
+The fonts are Inter and Source Serif 4. They have their own license, the SIL Open Font License.
